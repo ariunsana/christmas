@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year Invite 🎄✨</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background: radial-gradient(circle at center, #0d1a2b, #010308 80%);
+  min-height: 100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  perspective:1400px;
+  overflow:hidden;
+  font-family: "Poppins", sans-serif;
+  color:white;
+}
+
+/* SOFT SNOW */
+.snowflake{
+  position:fixed;
+  top:-10px;
+  color:white;
+  font-size:1em;
+  opacity:0.85;
+  pointer-events:none;
+  animation:snow linear infinite;
+}
+@keyframes snow{
+  0%{ transform:translateY(0) rotate(0deg); }
+  100%{ transform:translateY(105vh) rotate(360deg); }
+}
+
+/* TITLE */
+.title{
+  font-size:4vmin;
+  letter-spacing:3px;
+  margin-bottom:2vmin;
+  animation:titleGlow 3s infinite alternate;
+  text-align:center;
+}
+@keyframes titleGlow{
+  from { text-shadow:0 0 20px #ffeaa1, 0 0 35px #ffd477; }
+  to   { text-shadow:0 0 35px #fff6c4, 0 0 60px #ffdd76; }
+}
+
+/* INVITE CARD */
+.card{
+  margin-top:3vmin;
+  padding:2.5vmin 3vmin;
+  width:75%;
+  max-width:600px;
+  text-align:center;
+  background:rgba(255,255,255,0.07);
+  border-radius:18px;
+  border:2px solid rgba(255,215,130,0.4);
+  backdrop-filter: blur(6px);
+  animation:cardGlow 4s infinite alternate;
+}
+@keyframes cardGlow{
+  from { box-shadow:0 0 15px rgba(255,233,150,0.4); }
+  to   { box-shadow:0 0 30px rgba(255,243,180,0.7); }
+}
+
+/* INVITE TEXT */
+.invite{
+  font-size:2.5vmin;
+  line-height:1.5;
+  animation:floatInvite 3s ease-in-out infinite alternate;
+}
+@keyframes floatInvite{
+  from { opacity:0.7; transform:translateY(0);}
+  to   { opacity:1; transform:translateY(-1.2vmin);}
+}
+
+/* TREE */
+.tree{
+  height:55vmin;
+  width:28vmin;
+  position:relative;
+  transform-style:preserve-3d;
+  animation:spin 7s infinite linear;
+  margin-bottom:2vmin;
+}
+@keyframes spin{ to{ transform:rotateY(360deg);} }
+
+/* TREE LIGHTS */
+.tree__light{
+  height:1.3vmin;
+  width:1.3vmin;
+  border-radius:50%;
+  position:absolute;
+  animation:flash calc(var(--speed)*1s) calc(var(--delay)*1s) infinite,
+             appear 1s calc(var(--appear)*0.05s) both;
+  left:50%;
+  transform:translate(-50%,50%)
+            rotateY(calc(var(--rotate)*1deg))
+            translate3d(0,0,calc(var(--radius)*1vmin));
+  bottom:calc(var(--y)*1%);
+}
+@keyframes flash{
+  0%{background:#ff3b3b;box-shadow:0 0 1vmin #ff3b3b;}
+  25%{background:#49d4ff;box-shadow:0 0 1vmin #49d4ff;}
+  50%{background:#8aff7f;box-shadow:0 0 1vmin #8aff7f;}
+  75%{background:#ffe883;box-shadow:0 0 1vmin #ffe883;}
+  100%{background:#ff3b3b;box-shadow:0 0 1vmin #ff3b3b;}
+}
+@keyframes appear{ from{ opacity:0; transform:scale(.4);} }
+
+/* STAR */
+.tree__star{
+  position:absolute;
+  height:7vmin;
+  width:7vmin;
+  bottom:102%;
+  left:50%;
+  transform:translate(-50%,0);
+  stroke-width:2.3vmin;
+  stroke:url(#goldGradient);
+  fill:none;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 3vmin #fff8ce);
+  animation:starDraw 1.5s ease-out both,
+           starGlow 2.3s infinite alternate;
+}
+@keyframes starDraw{ from{ stroke-dasharray:500; stroke-dashoffset:500; } }
+@keyframes starGlow{
+  0%{ filter:drop-shadow(0 0 1vmin #ffefb0);}
+  100%{ filter:drop-shadow(0 0 4vmin #fffad6);}
+}
+
+/* BOTTOM BUTTON */
+.btn{
+  margin-top:3vmin;
+  padding:1.2vmin 3vmin;
+  background:linear-gradient(45deg,#ffdd86,#ffcc4d);
+  color:#3b2600;
+  font-weight:bold;
+  border:none;
+  border-radius:40px;
+  font-size:2.3vmin;
+  cursor:pointer;
+  animation:pulseBtn 2s infinite ease-in-out;
+}
+@keyframes pulseBtn{
+  0%{ transform:scale(1); box-shadow:0 0 12px #ffe8a8; }
+  100%{ transform:scale(1.08); box-shadow:0 0 22px #ffdd7f; }
+}
+
+/* GROUND GLOW */
+.ground{
+  width:35vmin;
+  height:6vmin;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff1b0aa,#ffdd7377,transparent);
+  position:absolute;
+  bottom:15vmin;
+  filter:blur(8px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">🎄✨ HAPPY NEW YEAR 2026 ✨🎄</div>
+
+<div class="tree" id="tree">
+  <svg class="tree__star" viewBox="0 0 113.32 108.44">
+    <defs>
+      <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%">
+        <stop offset="0%" stop-color="#fff7c2"/>
+        <stop offset="50%" stop-color="#ffe38b"/>
+        <stop offset="100%" stop-color="#ffcc4d"/>
+      </linearGradient>
+    </defs>
+    <path d="M90.19 104.33L57.12 87.38 24.4 105l5.91-36.69L3.44 42.65l36.72-5.72 16.1-33.5L73.06 36.6l36.83 4.97-26.35 26.21z"/>
+  </svg>
+</div>
+
+<div class="ground"></div>
+
+<div class="card">
+  <div class="invite">
+    🎉 Хайртай найзууд аа!  
+    Шинэ жилийн баяр айсуй ✨  
+    Хамтдаа хөгжилтэй, дурсамжтайгаар  
+    2026 оноо угтацгаая! ❤️  
+  </div>
+</div>
+
+<button class="btn">LET’S CELEBRATE 🎉</button>
+
+<script>
+// Lights
+const tree = document.getElementById("tree");
+const total = 60;
+
+for(let i=0;i<total;i++){
+  const light=document.createElement("div");
+  light.className="tree__light";
+
+  light.style.setProperty("--appear",i);
+  light.style.setProperty("--y",i*1.8);
+  light.style.setProperty("--rotate",1400-i*26);
+  light.style.setProperty("--radius",13-i*0.22);
+  light.style.setProperty("--speed",(Math.random()*6+1).toFixed(3));
+  light.style.setProperty("--delay",(-Math.random()*6).toFixed(3));
+
+  tree.appendChild(light);
+}
+
+// Snow
+function createSnow(){
+  const snow=document.createElement("div");
+  snow.className="snowflake";
+  snow.innerHTML="❄";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.fontSize=Math.random()*1.4+0.5+"vmin";
+  snow.style.animationDuration=Math.random()*6+4+"s";
+  document.body.appendChild(snow);
+  setTimeout(()=>snow.remove(),9000);
+}
+setInterval(createSnow,120);
+</script>
+
+</body>
+</html>
